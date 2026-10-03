@@ -42,6 +42,7 @@ Explore the full capabilities of CarbonKivy by diving into the documentation. Le
     carbondesignsystem
     contributing
     financialsupport
+    showcase
 
 .. tab-set::
 
