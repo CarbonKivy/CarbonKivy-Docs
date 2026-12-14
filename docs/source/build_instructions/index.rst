@@ -13,9 +13,12 @@ Android and iOS
 .. figure:: /_static/images/build_ins/androidios.svg
     :class: centered
 
-- Use `buildozer <https://github.com/kivy/buildozer>`_ to compile your app to an APK or Android App Bundle for Android, or an IPA for iOS.
+- Use `buildozer <https://github.com/kivy/buildozer>`_ to compile your app to an APK or Android App Bundle for Android, or an IPA for iOS, or use the modern `KSProject toolchain <https://github.com/kivy-school/ksproject>`_ for ``uv`` + Gradle-based Android builds.
 
-- Add :confval:`carbonkivy` or the github url :confval:`https://github.com/CarbonKivy/CarbonKivy/archive/master.zip` for development verion, to the requirements list.
+Option 1: Buildozer (Android & iOS)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Add :confval:`carbonkivy` or the github url :confval:`https://github.com/CarbonKivy/CarbonKivy/archive/master.zip` for development version, to the requirements list.
 
     .. code-block:: spec
 
@@ -25,7 +28,7 @@ Android and iOS
 
 .. caution::
 
-    You need to remove pre-compiled carbonkivy library if you are rebuilding with buildozer and also updated the version to be used. Prefered to use :confval:`buildozer android clean`.
+    You need to remove pre-compiled carbonkivy library if you are rebuilding with buildozer and also updated the version to be used. Recommended to use :confval:`buildozer android clean`.
 
 - Enable androidx support for getting most out of the modern android features.
 
@@ -33,14 +36,54 @@ Android and iOS
 
         android.enable_androidx = True
 
+Option 2: KSProject Toolchain
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`KSProject <https://github.com/kivy-school/ksproject>`_ is a ``uv``-powered build toolchain (Python ``3.13+``) that replaces Buildozer/P4A setup friction by downloading the Android SDK, NDK, JDK, and Gradle wrapper on demand (under ``.kivyschool/``) and generating a pure Android Gradle Plugin (AGP) project under ``project_dist/gradle/`` that you can also open directly in Android Studio.
+
+1. Initialize the project with ``uv`` and ``ksproject``:
+
+    .. code-block:: bash
+
+        uv init --package my-carbon-app --python 3.13
+        cd my-carbon-app
+        uv add git+https://github.com/kivy-school/ksproject@master --dev
+        uv run ksproject init
+
+    Running ``ksproject init`` scaffolds starter ``main.py`` and ``app.kv`` files, a ``services/`` directory, native Gradle templates (``AndroidManifest.tmpl.xml`` and ``build.tmpl.gradle.kts``), and ``[tool.kivy-school]`` configuration in ``pyproject.toml``.
+
+2. Install ``kivy``, ``carbonkivy``, and Android-scoped dependencies:
+
+    .. code-block:: bash
+
+        uv add kivy==2.3.1 carbonkivy
+        uv add "pyjnius ; sys_platform == 'android'"
+
+3. Configure your Android package settings under ``[tool.kivy-school]`` in ``pyproject.toml``:
+
+    .. code-block:: toml
+
+        [tool.kivy-school]
+        app_name = "CarbonApp"
+
+        [tool.kivy-school.android]
+        package_name = "org.example.carbonapp"
+        archs = ["arm64-v8a", "x86_64"]
+        api = 36
+        min_api = 24
+
+.. note::
+
+    Check ``uv run ksproject --help`` and the `KSProject repository <https://github.com/kivy-school/ksproject>`_ for the latest build subcommands, asset packaging options, and native Gradle template workflows under ``project_dist/gradle/``.
+
 Generate Android Build Workflows
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can generate Android Build worlflows and Jupyer Notebooks for both **Github Actions** and **Google Colab** using the `KvDeveloper CLI <https://gtihub.com/Novfensec/KvDeveloper>`_ .
+You can generate Android Build workflows and Jupyter Notebooks for both **GitHub Actions** and **Google Colab** using the `KvDeveloper CLI <https://github.com/Novfensec/KvDeveloper>`_.
 
-In case of Google Colab you have the priviledge to import your app folder from your personal drive.
+In case of Google Colab you have the privilege to import your app folder from your personal drive.
 
-Build debug apks and unsigned release apks and aabs.
+Build debug APKs and unsigned release APKs and AABs.
 
 - To generate a github based workflow run below command in the root directory of your app.
 
@@ -69,11 +112,11 @@ Desktop - Linux, macOS and Windows
 Using `Pyinstaller <https://github.com/pyinstaller/pyinstaller>`_
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-We need to just inlcude our data assets (.kv, .ttf, .png etc.) and rest all will be managed by pyinstaller.
+We need to just include our data assets (.kv, .ttf, .png etc.) and rest all will be managed by pyinstaller.
 
 Sample :class:`spec` file is given below. Make additions for your own data files with the pattern for them to be present in the final distribution.
 
-Example if you want to inlcude all your kv files under the :class:`root` directory and assets under :class:`assets/` directory, the inclusion can be done like below:
+Example if you want to include all your kv files under the :class:`root` directory and assets under :class:`assets/` directory, the inclusion can be done like below:
 
     .. code-block:: spec
 
