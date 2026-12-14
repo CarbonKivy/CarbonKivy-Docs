@@ -75,6 +75,13 @@ Example: Image Skeleton Loader
     if __name__ == "__main__":
         MyApp().run()
 
+.. figure:: /_static/images/effects/shimmer_effect.png
+    :alt: ShimmerEffect skeleton loading card
+    :width: 560px
+    :class: centered
+
+    Skeleton image and text placeholder card rendered with ``ShimmerEffect``.
+
 API
 ---
 
