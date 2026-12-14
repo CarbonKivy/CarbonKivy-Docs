@@ -10,74 +10,93 @@ Themes
 Overview
 --------
 
-A theme is a collection of design tokens that define the visual style of components. These tokens include colors, typography, spacing, and other stylistic elements that can be applied consistently across a user interface.
-
-The class :class:`carbonkivy.theme.theme.CarbonTheme` provides the necessary functionality to switch between different themes and apply the corresponding styles to components.
-
+A theme is a collection of design tokens that define the visual style of components. Whenever :attr:`~carbonkivy.theme.theme.CarbonTheme.theme` changes, CarbonKivy recalculates Kivy's ``colormap`` and updates every thematic color property on the active :class:`~carbonkivy.app.CarbonApp` instance—allowing instant live light/dark mode switching.
 
 Available Themes
 ~~~~~~~~~~~~~~~~
 
-Use the property :class:`carbonkivy.theme.theme.CarbonTheme.theme` to set or get the current theme. Changing the theme will automatically update the styles of all components that are using the theme.
+Use :attr:`~carbonkivy.theme.theme.CarbonTheme.theme` to get or set the active theme:
 
-- White
-- Gray10
-- Gray90
-- Gray100
+- ``White`` *(default)*
+- ``Gray10``
+- ``Gray90``
+- ``Gray100``
 
 .. tab-set::
 
     .. tab-item:: White
 
         .. figure:: /_static/images/themes/color-overview-themes-white.png
-            :alt: White
+            :alt: White Theme
             :class: centered
 
     .. tab-item:: Gray10
 
-            Under active development
-
         .. figure:: /_static/images/themes/color-overview-themes-gray10.png
-            :alt: Gray10
+            :alt: Gray10 Theme
             :class: centered
 
     .. tab-item:: Gray90
 
-            Under active development
-
         .. figure:: /_static/images/themes/color-overview-themes-gray90.png
-            :alt: Gray90
+            :alt: Gray90 Theme
             :class: centered
 
     .. tab-item:: Gray100
 
         .. figure:: /_static/images/themes/color-overview-themes-gray100.png
-            :alt: Gray100
+            :alt: Gray100 Theme
             :class: centered
 
-Disabling `defaults`
---------------------
+Setting an Initial Theme
+------------------------
 
-By default, the theme sets the :class:`kivy.core.window.Window` background color to match the selected theme. If you want to manage the window background color yourself, you can disable this behavior by setting the :class:`carbonkivy.theme.theme.CarbonTheme.defaults` property to `False`.
-
-Example
--------
-
-By default your app inherits from :class:`carbonkivy.theme.theme.CarbonTheme` and uses the default `White` theme. To change the theme globally, you can set the theme property in your main app class like this:
+Set ``self.theme`` **before** calling ``super().__init__(*args, **kwargs)`` so the window clearcolor and initial tokens are ready before widgets load:
 
 .. code-block:: python
-
-    ...
 
     from carbonkivy.app import CarbonApp
 
     class MyApp(CarbonApp):
-
         def __init__(self, *args, **kwargs) -> None:
-            self.theme = "Gray100"  # Set the desired theme here so it loads before build
-            super(MyApp, self).__init__(*args, **kwargs)
+            self.theme = "Gray100"
+            super().__init__(*args, **kwargs)
 
-    ...
+Live Runtime Theme Switching
+----------------------------
+
+Updating ``app.theme`` at runtime updates all widgets bound to ``app.<token>`` automatically:
+
+.. code-block:: kv
+
+    CBoxLayout:
+        adaptive: [False, True]
+        padding: dp(16)
+        spacing: dp(16)
+        bg_color: app.layer_01
+
+        CLabel:
+            text: f"Current Theme: {app.theme}"
+            pos_hint: {"center_y": 0.5}
+
+        CToggle:
+            active: app.theme in ("Gray90", "Gray100")
+            pos_hint: {"center_y": 0.5}
+            on_toggle:
+                app.theme = "Gray100" if self.active else "White"
+
+Disabling ``defaults`` & Local Component Themes
+-----------------------------------------------
+
+By default, :attr:`~carbonkivy.theme.theme.CarbonTheme.defaults` is ``True``, which sets :class:`kivy.core.window.Window` ``clearcolor`` and updates Android system bars whenever the theme changes.
+
+If you want to manage ``Window.clearcolor`` yourself—or instantiate an isolated :class:`~carbonkivy.theme.theme.CarbonTheme` for a single widget (for example, high-contrast notifications using an inverted theme)—set ``defaults=False``:
+
+.. code-block:: python
+
+    from carbonkivy.theme.theme import CarbonTheme
+
+    inverse_theme = CarbonTheme(theme="Gray100", defaults=False)
 
 API
 ---

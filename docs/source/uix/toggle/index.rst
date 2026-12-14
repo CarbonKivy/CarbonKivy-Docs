@@ -4,7 +4,8 @@ Toggle
 ======
 
 .. rst-class:: lead
-    A toggle is used to quickly switch between two possible states. They are commonly used for “on/off” switches.
+
+    A toggle is used to quickly switch between two possible states. They are commonly used for "on/off" switches.
 
 Overview
 --------
@@ -12,7 +13,7 @@ Overview
 .. figure:: /_static/images/toggle/toggle-overview.png
     :class: centered
 
-Toggle is a control that is used to quickly switch between two possible states. Toggles are only used for these binary actions that occur immediately after the user “flips the switch”. They are commonly used for “on/off” switches.
+Toggle is a control that is used to quickly switch between two possible states. Toggles are only used for binary actions that occur immediately after the user flips the switch.
 
 Live demo
 ---------
@@ -33,67 +34,57 @@ Live demo
 
             CToggle:
 
-Size
-----
-There are two available size tokens for a toggle:
+Size & Events
+-------------
 
-- **Small**
-- **Large**
+There are two available size tokens for :attr:`~carbonkivy.uix.toggle.toggle.CToggle.role`:
 
-Use the :class:`~carbonkivy.uix.toggle.toggle.CToggle.role` property to define the token for the toggle size.
+- ``"Small"`` (``34dp × 20dp``, with checkmark indicator when active)
+- ``"Large"`` *(default)* (``48dp × 28dp``)
 
-.. code-block:: kv
+``CToggle`` also provides:
 
-    CToggle:
-        role: "Small"
+- ``active``: ``BooleanProperty(False)``
+- ``readonly``: ``BooleanProperty(False)`` — locks user touch toggling
+- ``on_toggle``: Event dispatched whenever the user flips the switch
 
-Example
--------
+Example: Live Dark Mode Switcher
+--------------------------------
 
 .. code-block:: python
 
-    import os
-    import sys
-
-    from kivy.resources import resource_add_path
-
-    sys.path.insert(0, os.path.dirname(__file__))
-    resource_add_path(os.path.dirname(__file__))
-
-    from kivy.clock import Clock
-    from kivy.core.window import Window
-
-    def set_softinput(*args) -> None:
-        Window.keyboard_anim_args = {"d": 0.2, "t": "in_out_expo"}
-        Window.softinput_mode = "below_target"
-
-
-    Window.on_restore(Clock.schedule_once(set_softinput, 0.1))
-
-    appkv = """
-    CScreen:
-
-        CToggle:
-            pos_hint: {"center_x": 0.5, "center_y": 0.5}
-    """
-
     from kivy.lang import Builder
-
     from carbonkivy.app import CarbonApp
     from carbonkivy.uix.screen import CScreen
 
+    appkv = """
+    CScreen:
+        CBoxLayout:
+            adaptive: [True, True]
+            padding: dp(16)
+            spacing: dp(16)
+            bg_color: app.layer_01
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
 
-    class myapp(CarbonApp):
-        def __init__(self, *args, **kwargs):
-            super(myapp, self).__init__(*args, **kwargs)
+            CLabelNeutral:
+                text: "Dark Theme"
+                style: "body_02"
+                pos_hint: {"center_y": 0.5}
 
+            CToggle:
+                role: "Large"
+                active: app.theme == "Gray100"
+                pos_hint: {"center_y": 0.5}
+                on_toggle:
+                    app.theme = "Gray100" if self.active else "White"
+    """
+
+    class MyApp(CarbonApp):
         def build(self) -> CScreen:
-            screen = Builder.load_string(appkv)
-            return screen
-
+            return Builder.load_string(appkv)
 
     if __name__ == "__main__":
-        myapp().run()
+        MyApp().run()
 
 API
 ---

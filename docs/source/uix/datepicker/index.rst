@@ -5,7 +5,7 @@ Date picker
 
 .. rst-class:: lead
 
-    Date and time pickers allow users to select a single instance or range of dates and times.
+    Date pickers allow users to select past, present, or future dates using a Carbon calendar popover anchored to a field or button.
 
 Overview
 --------
@@ -16,7 +16,13 @@ Overview
 
     Carbon Design Date Picker Overview
 
-Date pickers allow users to select past, present, or future dates. The kind of date you are requesting from the user will determine which date picker (simple or calendar) is best to use.
+:class:`~carbonkivy.uix.datepicker.datepicker.CDatePicker` supports:
+
+- ``master``: Trigger widget to anchor the calendar popup to on desktop (centered vertically on mobile).
+- ``visibility``: ``BooleanProperty(False)`` — set ``True`` to display.
+- ``selected_date``: ``datetime.date`` object for the chosen date.
+- ``min_date`` / ``max_date``: Optional ``datetime.date`` bounds (out-of-range days are disabled automatically).
+- ``month_prev()`` / ``month_next()`` / ``year_prev()`` / ``year_next()`` navigation methods.
 
 Live demo
 ---------
@@ -35,60 +41,58 @@ Live demo
 
         .. code-block:: python
 
-            ...
-
+            from datetime import date, timedelta
+            from kivy.lang import Builder
             from carbonkivy.app import CarbonApp
             from carbonkivy.uix.datepicker import CDatePicker
+            from carbonkivy.uix.screen import CScreen
 
 
             class CustomDatePicker(CDatePicker):
-
-                def __init__(self, **kwargs) -> None:
-                    super(CustomDatePicker, self).__init__(**kwargs)
-
                 def on_selected_date(self, instance, value) -> None:
                     self.visibility = False
 
 
-            class MyApp(CarbonApp):
-
-                def __init__(self, *args, **kwargs) -> None:
-                    super(MyApp, self).__init__(*args, **kwargs)
-                    self.datepicker = CustomDatePicker()
-
-            kvlang = """
-            CScreen:
-
-                CStackLayout:
-                    size_hint: [1, 1]
-                    padding: dp(16)
-
-                    CBoxLayout:
-                        adaptive: [False, True]
-                        orientation: "vertical"
-                        padding: [0, dp(32)]
-
-                        CTextInputLayout:
-                            id: datepicker_input
-
-                            CTextInput:
-                                id: datepicker_textinput
-                                readonly: True
-                                text: app.datepicker.selected_date.strftime("%d/%m/%y") if app.datepicker.selected_date else ""
-                                hint_text: "mm/dd/yy"
-
-                            CTextInputTrailingIconButton:
-                                icon: "calendar"
-                                line_color_focus: app.transparent
-                                on_press:
-                                    app.datepicker.master = datepicker_textinput
-                                    app.datepicker.visibility = True
-
+            KV = """
             <CustomDatePicker>:
                 shadow_color: [0, 0, 0, 0.2]
+                shadow_blur_radius: dp(12)
+
+            CScreen:
+                CTextInputLayout:
+                    size_hint_x: None
+                    width: dp(300)
+                    pos_hint: {"center_x": 0.5, "center_y": 0.6}
+
+                    CTextInput:
+                        id: date_input
+                        readonly: True
+                        text: app.datepicker.selected_date.strftime("%d/%m/%Y") if app.datepicker.selected_date else ""
+                        hint_text: "dd/mm/yyyy"
+
+                    CTextInputLabel:
+                        text: "Departure Date"
+
+                    CTextInputTrailingIconButton:
+                        icon: "calendar"
+                        line_color_focus: app.transparent
+                        on_press:
+                            app.datepicker.master = date_input
+                            app.datepicker.visibility = True
             """
 
-            ...
+
+            class MyApp(CarbonApp):
+                def build(self) -> CScreen:
+                    self.datepicker = CustomDatePicker(
+                        min_date=date.today() - timedelta(days=30),
+                        max_date=date.today() + timedelta(days=90),
+                    )
+                    return Builder.load_string(KV)
+
+
+            if __name__ == "__main__":
+                MyApp().run()
 
 Example
 -------

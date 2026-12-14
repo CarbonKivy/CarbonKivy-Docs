@@ -13,7 +13,6 @@
 figure figcaption {
     display: flex;
     justify-content: center;
-
 }
 
 .color-grid {
@@ -33,4 +32,25 @@ iframe {
 
 pre {
     max-height: 35rem;
+}
+
+.screenshot-placeholder {
+    border: 2px dashed #0f62fe;
+    border-radius: 6px;
+    padding: 1.5rem 1.25rem;
+    margin: 1.25rem 0;
+    text-align: center;
+    background-color: rgba(15, 98, 254, 0.05);
+}
+
+.screenshot-placeholder .screenshot-title {
+    font-weight: 600;
+    color: #0f62fe;
+    margin-bottom: 0.4rem;
+}
+
+.screenshot-placeholder .screenshot-desc {
+    font-size: 0.92rem;
+    opacity: 0.85;
+    margin: 0;
 }

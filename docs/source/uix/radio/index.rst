@@ -18,7 +18,6 @@ Radio buttons are used for mutually exclusive choices, not for multiple choices.
 Live demo
 ---------
 
-
 .. note::
 
     This live demo contains only a preview of functionality and styles available for this component. Actual widgets may not show the exact same behavior but similar to expected.
@@ -34,7 +33,6 @@ Live demo
         .. code-block:: kv
 
             CScreen:
-
                 CRadioGroupLayout:
                     pos_hint: {"center_x": 0.5, "center_y": 0.5}
 
@@ -51,33 +49,20 @@ Live demo
                         width: dp(256)
 
                         CRadioItem:
-
                             CRadioButton:
                                 pos_hint: {"center_y": 0.5}
                                 group_master: group_master
-
+                                default: True
                             CRadioButtonLabel:
-                                text: "Radio button label"
+                                text: "Standard"
                                 pos_hint: {"center_y": 0.5}
 
                         CRadioItem:
-
                             CRadioButton:
                                 pos_hint: {"center_y": 0.5}
                                 group_master: group_master
-
                             CRadioButtonLabel:
-                                text: "Radio button label"
-                                pos_hint: {"center_y": 0.5}
-
-                        CRadioItem:
-
-                            CRadioButton:
-                                pos_hint: {"center_y": 0.5}
-                                group_master: group_master
-
-                            CRadioButtonLabel:
-                                text: "Radio button label"
+                                text: "Express"
                                 pos_hint: {"center_y": 0.5}
 
 Example
@@ -85,18 +70,11 @@ Example
 
 .. code-block:: python
 
-    import os
-    import sys
-
-    from kivy.resources import resource_add_path
-
-    sys.path.insert(0, os.path.dirname(__file__))
-    resource_add_path(os.path.dirname(__file__))
-
     from kivy.clock import Clock
     from kivy.core.window import Window
-
-    from webview import WebView, prewarm_webview
+    from kivy.lang import Builder
+    from carbonkivy.app import CarbonApp
+    from carbonkivy.uix.screen import CScreen
 
 
     def set_softinput(*args) -> None:
@@ -108,15 +86,14 @@ Example
 
     appkv = """
     CScreen:
-
         CRadioGroupLayout:
             pos_hint: {"center_x": 0.5, "center_y": 0.5}
 
             CRadioGroupLabel:
-                text: "Radio button group"
+                text: "Deployment region"
 
             CRadioGroupHelperText:
-                text: "Helper text"
+                text: "Select one primary region"
 
             CRadioGroup:
                 id: group_master
@@ -125,53 +102,39 @@ Example
                 width: dp(256)
 
                 CRadioItem:
-
                     CRadioButton:
                         pos_hint: {"center_y": 0.5}
                         group_master: group_master
-
+                        default: True
                     CRadioButtonLabel:
-                        text: "Radio button label"
+                        text: "us-east"
                         pos_hint: {"center_y": 0.5}
 
                 CRadioItem:
-
                     CRadioButton:
                         pos_hint: {"center_y": 0.5}
                         group_master: group_master
-
                     CRadioButtonLabel:
-                        text: "Radio button label"
+                        text: "eu-central"
                         pos_hint: {"center_y": 0.5}
 
                 CRadioItem:
-
                     CRadioButton:
                         pos_hint: {"center_y": 0.5}
                         group_master: group_master
-
                     CRadioButtonLabel:
-                        text: "Radio button label"
+                        text: "ap-south"
                         pos_hint: {"center_y": 0.5}
     """
 
-    from kivy.lang import Builder
 
-    from carbonkivy.app import CarbonApp
-    from carbonkivy.uix.screen import CScreen
-
-
-    class myapp(CarbonApp):
-        def __init__(self, *args, **kwargs):
-            super(myapp, self).__init__(*args, **kwargs)
-
+    class MyApp(CarbonApp):
         def build(self) -> CScreen:
-            screen = Builder.load_string(appkv)
-            return screen
+            return Builder.load_string(appkv)
 
 
     if __name__ == "__main__":
-        myapp().run()
+        MyApp().run()
 
 API
 ---

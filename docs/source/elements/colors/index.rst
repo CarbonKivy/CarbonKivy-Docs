@@ -10,7 +10,7 @@ Color
 Overview
 --------
 
-.. figure:: https://carbondesignsystem.com/4aac660a6246f8324e2c4dd8d47f4fa5/introduction.gif
+.. figure:: https://cdn.carbondesignsystem.com/cxp-prod-payload-cms/introduction.gif
     :class: centered
 
     Carbon Design Colors Overview

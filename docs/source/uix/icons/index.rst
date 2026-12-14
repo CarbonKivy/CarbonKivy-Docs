@@ -5,7 +5,7 @@ Icons
 
 .. rst-class:: lead
 
-	Icons are visual symbols used to represent ideas, objects, or actions. They communicate messages at a glance, afford interactivity, and draw attention to important information.
+    Icons are visual symbols used to represent ideas, objects, or actions. They communicate messages at a glance, afford interactivity, and draw attention to important information.
 
 Overview
 --------
@@ -17,45 +17,44 @@ Overview
 
     `Icons - Carbon Design System <https://carbondesignsystem.com/elements/icons/library/>`_
 
-The :class:`~carbonkivy.uix.icon.icon.CIcon` class provides you with the ability to display available Carbon Design Icons. 
+CarbonKivy provides :class:`~carbonkivy.uix.icon.icon.CIcon` (rectangular background) and :class:`~carbonkivy.uix.icon.icon.CIconCircular` (rounded/circular background or image avatar).
 
 `Access the icon font here <https://github.com/CarbonKivy/CarbonKivy/tree/master/carbonkivy/data/Icons/carbondesignicons.ttf>`_.
-This Icon font is managed by `Kartavya Shukla <https://github.com/Novfensec>`_.
-
-For a complete dictionary of available glyph codes visit `CarbonKivy Glyph Codes Dictionary <https://github.com/CarbonKivy/CarbonKivy/tree/master/carbonkivy/theme/icons.py>`_.
+For the complete dictionary of glyph names, see `CarbonKivy Glyph Codes Dictionary <https://github.com/CarbonKivy/CarbonKivy/tree/master/carbonkivy/theme/icons.py>`_.
 
 .. code-block:: kv
 
     CIcon:
         icon: "shopping--cart"
         color: app.interactive
+        font_size: plex_24
+
+    CIconCircular:
+        icon: "checkmark"
+        color: app.text_on_color
+        bg_color: app.support_success
         font_size: plex_16
+        size: dp(28), dp(28)
+        radius: [self.height / 2]
 
-Example
--------
-
+Example: Browse All Available Glyphs
+------------------------------------
 
 .. figure:: /_static/images/icons/carbondesignicons.png
     :class: centered
 
-Run the below code for a full-fledged running example with all available glyphs.
+Run the script below to inspect every glyph in ``ibm_icons``:
 
 .. code-block:: python
 
-    from kivy.clock import Clock
-    from kivy.core.window import Window
-
-
-    def set_softinput(*args) -> None:
-        Window.keyboard_anim_args = {"d": 0.2, "t": "in_out_expo"}
-        Window.softinput_mode = "below_target"
-
-
-    Window.on_restore(Clock.schedule_once(set_softinput, 0.1))
+    from kivy.lang import Builder
+    from kivy.uix.recycleview import RecycleView
+    from carbonkivy.app import CarbonApp
+    from carbonkivy.theme.icons import ibm_icons
+    from carbonkivy.uix.screen import CScreen
 
     appkv = """
     CScreen:
-
         CLabel:
             text: f"{app.icon_count} glyphs"
             color: app.text_primary
@@ -76,7 +75,7 @@ Run the below code for a full-fledged running example with all available glyphs.
                 default_size_hint: 1, None
                 size_hint: 1, None
                 height: self.minimum_height
-                padding: [dp(16), dp(16), dp(16), dp(16)]
+                padding: dp(16)
                 spacing: dp(20)
 
     <MyIcon@CAnchorLayout>:
@@ -91,7 +90,6 @@ Run the below code for a full-fledged running example with all available glyphs.
             orientation: "vertical"
             adaptive: [False, True]
             CIcon:
-                multiline: True
                 icon: root.icon
                 font_size: plex_32
                 pos_hint: {'center_x': 0.5}
@@ -100,34 +98,21 @@ Run the below code for a full-fledged running example with all available glyphs.
                 halign: "center"
     """
 
-    from kivy.lang import Builder
-    from kivy.uix.recycleview import RecycleView
-
-    from carbonkivy.app import CarbonApp
-    from carbonkivy.theme.icons import ibm_icons
-    from carbonkivy.uix.screen import CScreen
-
-
     class IconView(RecycleView):
         def __init__(self, **kwargs):
             super().__init__(**kwargs)
-            self.data = []
-            for icons in ibm_icons.keys():
-                self.data.extend([{"icon": icons, "text": icons}])
+            self.data = [{"icon": name, "text": name} for name in ibm_icons.keys()]
 
-
-    class myapp(CarbonApp):
+    class MyApp(CarbonApp):
         def __init__(self, *args, **kwargs):
-            super(myapp, self).__init__(*args, **kwargs)
-            self.icon_count = len(ibm_icons.keys())
+            super().__init__(*args, **kwargs)
+            self.icon_count = len(ibm_icons)
 
         def build(self) -> CScreen:
-            screen = Builder.load_string(appkv)
-            return screen
-
+            return Builder.load_string(appkv)
 
     if __name__ == "__main__":
-        myapp().run()
+        MyApp().run()
 
 API
 ---
