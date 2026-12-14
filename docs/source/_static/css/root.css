@@ -54,3 +54,102 @@ pre {
     opacity: 0.85;
     margin: 0;
 }
+
+.ck-donation-banner {
+    width: 100%;
+    background-color: #edf5ff;
+    border-bottom: 1px solid #d0e2ff;
+    color: #161616;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+html.dark .ck-donation-banner {
+    background-color: #10203a;
+    border-bottom-color: #1d355e;
+    color: #f4f4f4;
+}
+
+.ck-donation-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+}
+
+.ck-donation-banner__text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.65rem;
+}
+
+.ck-donation-banner__badge {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    background-color: #0f62fe;
+    border-radius: 9999px;
+}
+
+.ck-donation-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+}
+
+.ck-donation-banner__cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #ffffff !important;
+    background-color: #0f62fe;
+    text-decoration: none !important;
+    border-radius: 2px;
+    transition: background-color 0.15s ease;
+}
+
+.ck-donation-banner__cta:hover {
+    background-color: #0043ce;
+}
+
+.ck-donation-banner__more {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #0f62fe !important;
+    text-decoration: none !important;
+}
+
+.ck-donation-banner__more:hover {
+    text-decoration: underline !important;
+}
+
+html.dark .ck-donation-banner__more {
+    color: #78a9ff !important;
+}
+
+.ck-donation-banner__close {
+    appearance: none;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    padding: 0.125rem 0.375rem;
+    cursor: pointer;
+    opacity: 0.65;
+}
+
+.ck-donation-banner__close:hover {
+    opacity: 1;
+}
