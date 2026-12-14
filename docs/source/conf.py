@@ -5,23 +5,30 @@
 
 import os
 import sys
+from pathlib import Path
 
-# Don't allow Kivy to handle args
 os.environ["KIVY_NO_ARGS"] = "1"
+os.environ["KIVY_NO_CONFIG"] = "1"
+os.environ["KIVY_USE_DEFAULTCONFIG"] = "1"
+os.environ["READTHEDOCS"] = "true"
+
+import carbonkivy
+from carbonkivy import __version__, ROOT
+
+ROOT = os.path.dirname(carbonkivy.__file__)
+
+sys.path.append(os.path.abspath("."))
+sys.path.append(ROOT)
+
+os.makedirs("./autoapi", exist_ok=True)
 
 from sphinx.application import Sphinx
 from sphinx.highlighting import lexers
 from sphinx.util.docfields import Field
 from sphinxawesome_theme.postprocess import Icons
 
-os.environ["READTHEDOCS"] = "true"
-
-sys.path.append(os.path.abspath("."))
-sys.path.append(os.path.abspath("../../."))
 
 from _extensions.kivy_lexer import KivyLexer
-
-from carbonkivy import __version__
 
 # Register the lexer with Sphinx
 lexers["kv"] = KivyLexer()
@@ -30,7 +37,7 @@ lexers["kv"] = KivyLexer()
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = "CarbonKivy"
-copyright = '2025, "Kartavya Shukla"'
+copyright = '2025-2026, "Kartavya Shukla"'
 author = '"Kartavya Shukla"'
 version = __version__
 release = __version__
@@ -39,17 +46,38 @@ release = __version__
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
 extensions = [
-    "autoapi.extension",
     "sphinx_design",
     "sphinxext.opengraph",
-    "sphinx.ext.autodoc",
     "sphinx.ext.intersphinx",
     "sphinx.ext.napoleon",
     "sphinx.ext.viewcode",
     "sphinxawesome_theme",
+    "sphinx.ext.autodoc",
+    "autoapi.extension"
 ]
 master_doc = "index"
-autodoc_mock_imports = ["kivy"]
+autoapi_options = [
+    'members', 
+    'undoc-members', 
+    'show-inheritance', 
+    'show-module-summary', 
+    'imported-members',
+]
+autodoc_mock_imports = [
+    "kivy",
+    "jnius",
+    "android",
+    "android.runnable",
+    "kivy.metrics",
+]
+autoapi_python_mock_imports = [
+    "kivy",
+    "jnius",
+    "android",
+    "android.runnable",
+    "kivy.metrics",
+]
+autoapi_dirs = [ROOT]
 templates_path = ["_templates"]
 exclude_patterns = []
 extlinks = {
@@ -57,19 +85,6 @@ extlinks = {
     "ghdir": ("https://github.com/CarbonKivy/CarbonKivy/tree/master/%s", "%s"),
     "kivy": ("https://kivy.org/%s", "%s"),
 }
-
-# -- Autoapi configuration ---------------------------------------------------
-
-autoapi_dirs = ["../../carbonkivy"]
-autoapi_options = [
-    "members",
-    "undoc-members",
-    "show-inheritance",
-]
-autoapi_file_patterns = ["*.py"]
-autoapi_type = "python"
-autoapi_generate_api_docs = True
-autoapi_keep_files = False
 
 # -- Options for opengraph ---------------------------------------------------
 

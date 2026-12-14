@@ -5,7 +5,7 @@ Label
 
 .. rst-class:: lead
 
-	Labels are used to display text in Kivy's interface.
+    Labels display IBM Plex typography with built-in Carbon type styles, weights, background fills, and self-sizing variants.
 
 Overview
 --------
@@ -16,27 +16,32 @@ Overview
 
     Carbon Design Labels Overview
 
-The :class:`~kivy.uix.label.Label` widget is used to display non-editable text in a Kivy application. It is primarily employed for presenting static content such as titles, descriptions, instructions, messages, and status indicators throughout the user interface.
+CarbonKivy provides four label classes in :mod:`carbonkivy.uix.label.label`:
 
-The :class:`~carbonkivy.uix.label.label.CLabel` class extends the functionality of :class:`~kivy.uix.label.Label` by introducing additional properties aligned with the Carbon Design System. These enhancements enable consistent typography, styling, and sizing based on the **IBM Plex** typeface, ensuring a cohesive and modern visual experience.
+- :class:`~carbonkivy.uix.label.label.CLabel`: Adaptive-height rectangular label (wraps text to ``self.width``).
+- :class:`~carbonkivy.uix.label.label.CLabelCircular`: Adaptive-height label with smooth rounded ``radius`` background.
+- :class:`~carbonkivy.uix.label.label.CLabelNeutral`: Self-sizing inline label (``size: self.texture_size``) ideal for compact badges, horizontal rows, and headers.
+- :class:`~carbonkivy.uix.label.label.CLabelNeutralCircular`: Self-sizing inline label with smooth rounded ``radius`` pill background.
+
+.. figure:: /_static/images/label/clabel_variants.png
+    :alt: CLabel, CLabelNeutral, and CLabelNeutralCircular pill badge variants
+    :width: 640px
+    :class: centered
+
+    Examples of ``CLabel``, ``CLabelNeutral``, and pill-shaped ``CLabelNeutralCircular`` badges.
 
 Typeface: IBM Plex
 ------------------
 
-Carbon uses the open-source typeface IBM Plex. IBM Plex can be accessed and downloaded from the `Plex GitHub Repo <https://github.com/ibm/plex>`_.
+CarbonKivy includes three IBM Plex typefaces:
 
-CarbonKivy provides you with three available typefaces:
-
-- IBM Plex Sans
-- IBM Plex Serif
-- IBM Plex Mono
-
-Use the :class:`~carbonkivy.uix.label.label.CLabel.typeface` property to define the token for the typeface.
+- ``IBM Plex Sans`` *(default)*
+- ``IBM Plex Serif``
+- ``IBM Plex Mono``
 
 .. code-block:: kv
 
     CScreen:
-
         CLabel:
             text: "IBM Plex Sans"
             typeface: "IBM Plex Sans"
@@ -58,105 +63,44 @@ Use the :class:`~carbonkivy.uix.label.label.CLabel.typeface` property to define 
 Style
 -----
 
-Typography creates purposeful texture, guiding users to read and understand the hierarchy of information. The right typographic treatment and the controlled usage of type styles helps manage the display of content, keeping it useful, simple, and effective.
-
-Type Sets
-~~~~~~~~~
-
-Carbon uses a clear naming approach and type tokens to manage typography across complex and layered layouts and patterns, and these tokens sit within two type sets: expressive and productive.
-
-- Productive styles are named with a suffix of :confval:`_01`. e.g. :confval:`body_01`, :confval:`label_01`.
-- Expressive styles are named with a suffix of :confval:`_02`. e.g. :confval:`body_02`, :confval:`label_02`.
-
-Use the :class:`~carbonkivy.uix.label.label.CLabel.style` property to define the token for the font style.
-
-For a complete list of available type tokens refer the below link.
-
-.. note::
-
-    All style tokens are used in `Snake case <https://en.wikipedia.org/wiki/Snake_case>`_ style, in small letters.
-
-.. seealso::
-
-    `Type Sets <https://carbondesignsystem.com/elements/typography/type-sets/>`_
+Use :attr:`~carbonkivy.uix.label.label.CBaseLabel.style` with any token from :ref:`typography-spacing` (``body_01``, ``body_02``, ``heading_01``–``heading_07``, ``label_01``, ``code_01``, etc.):
 
 .. code-block:: kv
 
     CLabel:
-        text: "IBM Plex Sans"
+        text: "Dashboard Overview"
         typeface: "IBM Plex Sans"
         style: "heading_04"
-        halign: "center"
-        pos_hint: {"center_y": 0.8}
 
 Weights
-~~~~~~~
+-------
 
-There are 14 available weight style tokens:
+Available :attr:`~carbonkivy.uix.label.label.CBaseLabel.weight_style` tokens:
 
-- Bold
-- BoldItalic
-- ExtraLight
-- ExtraLightItalic
-- Italic
-- Light
-- LightItalic
-- Medium
-- MediumItalic
-- Regular
-- SemiBold
-- SemiBoldItalic
-- Thin
-- ThinItalic
-
-Use the :class:`~carbonkivy.uix.label.label.CLabel.weight_style` property to define the token for the weight style.
+``Bold``, ``BoldItalic``, ``ExtraLight``, ``ExtraLightItalic``, ``Italic``, ``Light``, ``LightItalic``, ``Medium``, ``MediumItalic``, ``Regular``, ``SemiBold``, ``SemiBoldItalic``, ``Thin``, ``ThinItalic``.
 
 .. code-block:: kv
 
-    CLabel:
-        text: "IBM Plex Sans"
-        typeface: "IBM Plex Sans"
-        style: "heading_04"
-        weight_style: "Medium"
-        halign: "center"
-        pos_hint: {"center_y": 0.8}
+    CLabelNeutralCircular:
+        text: "ONLINE"
+        style: "label_01"
+        weight_style: "SemiBold"
+        padding: [dp(12), dp(6)]
+        bg_color: app.support_success
+        color: app.text_on_color
+        radius: [self.height / 2]
 
 Size (Scale)
 ------------
 
-    Font sizes and line heights are attained dynamically based on the style of the label.
-
-You have the priviledge to change the :confval:`font_size` any time.
-CarbonKivy provides you with 18 size tokens that can be accessed as variables in kvlang.
-
-- plex_12
-- plex_14
-- plex_16
-- plex_18
-- plex_20
-- plex_24
-- plex_28
-- plex_32
-- plex_36
-- plex_42
-- plex_48
-- plex_54
-- plex_60
-- plex_68
-- plex_76
-- plex_84
-- plex_92
-
+You can override ``font_size`` anytime using the global KV variables ``plex_12`` through ``plex_92`` (see :ref:`typography-spacing`):
 
 .. code-block:: kv
 
     CLabel:
-        text: "IBM Plex Sans"
-        typeface: "IBM Plex Sans"
+        text: "Custom Scale"
         weight_style: "Medium"
-        font_size: plex_14
-        halign: "center"
-        pos_hint: {"center_y": 0.8}
+        font_size: plex_24
 
 API
 ---

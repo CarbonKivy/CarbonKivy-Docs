@@ -1,11 +1,11 @@
-.. _text-inputs::
+.. _text-inputs:
 
 Text inputs
 ===========
 
 .. rst-class:: lead
 
-    Text inputs enable users to enter free-form text data. You can use them for long and short-form entries.
+    Text inputs enable users to enter free-form text data. CarbonKivy includes both rectangular (``CTextInputLayout``) and rounded/pill (``CTextInputLayoutCircular``) field containers.
 
 Overview
 --------
@@ -13,22 +13,22 @@ Overview
 .. figure:: /_static/images/textinput/carbondesigntextinputs.png
     :class: centered
 
-Text inputs enable users to enter free-form text data. The type of text field used should reflect the length of the content you expect the user to enter. The default text input is for short, one-line content, whereas text area is for longer, multi-line entries.
+Text inputs are composed inside a container (:class:`~carbonkivy.uix.textinput.textinput.CTextInputLayout` or :class:`~carbonkivy.uix.textinput.textinput.CTextInputLayoutCircular`) that automatically adapts its background to the active layer (``app.field_01`` / ``app.field_02`` via ``HierarchicalLayerBehavior``), manages hover cursor switching (``ibeam`` ↔ ``arrow``), and renders the focus outline.
 
-*Only default variant of CTextInput is available.*
+Child Widgets
+-------------
+
+- :class:`~carbonkivy.uix.textinput.textinput.CTextInput`: Editable input field with ``baseline_color`` underline.
+- :class:`~carbonkivy.uix.textinput.textinput.CTextInputLabel`: Top label positioned above the field.
+- :class:`~carbonkivy.uix.textinput.textinput.CTextInputHelperText`: Helper or validation caption positioned below the field.
+- :class:`~carbonkivy.uix.textinput.textinput.CTextInputTrailingIconButton`: Circular trailing action button (e.g., password visibility toggle, clear button, or search trigger).
 
 Live demo
 ---------
 
-Click below text inputs to test user interactivity.
-
-.. note::
-
-    This live demo contains only a preview of functionality and styles available for this component. Actual widgets may not show the exact same behavior but similar to expected.
-
 .. tab-set::
 
-    .. tab-item:: Default
+    .. tab-item:: Rectangular (Default)
 
         .. raw:: html
 
@@ -37,25 +37,46 @@ Click below text inputs to test user interactivity.
         .. code-block:: kv
 
             CTextInputLayout:
-
                 CTextInput:
                     hint_text: "Placeholder text"
-
                 CTextInputLabel:
                     text: "Label text"
-
                 CTextInputHelperText:
                     text: "Helper text"
 
-Example
--------
+    .. tab-item:: Circular / Pill (``CTextInputLayoutCircular``)
 
-Run below code for a full-fledged running example.
+        .. code-block:: kv
+
+            CTextInputLayoutCircular:
+                radius: self.height / 2
+
+                CTextInput:
+                    hint_text: "Search..."
+                    baseline_color: app.transparent
+                    multiline: False
+
+                CTextInputTrailingIconButton:
+                    icon: "search"
+                    spacing: 0
+
+.. figure:: /_static/images/textinput/textinput_variants.png
+    :alt: CTextInputLayout password toggle and pill-shaped CTextInputLayoutCircular search bar
+    :width: 640px
+    :class: centered
+
+    Rectangular ``CTextInputLayout`` with password visibility toggle alongside a pill-shaped ``CTextInputLayoutCircular`` search input.
+
+Example: Password Toggle & Pill Search
+--------------------------------------
 
 .. code-block:: python
 
     from kivy.clock import Clock
     from kivy.core.window import Window
+    from kivy.lang import Builder
+    from carbonkivy.app import CarbonApp
+    from carbonkivy.uix.screen import CScreen
 
 
     def set_softinput(*args) -> None:
@@ -67,44 +88,51 @@ Run below code for a full-fledged running example.
 
     appkv = """
     CScreen:
-
-        CTextInputLayout:
-            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+        CBoxLayout:
+            orientation: "vertical"
+            adaptive: [False, True]
             size_hint_x: None
-            width: dp(300)
+            width: dp(320)
+            spacing: dp(56)
+            pos_hint: {"center_x": 0.5, "center_y": 0.5}
 
-            CTextInput:
-                hint_text: "Placeholder text"
+            CTextInputLayout:
+                CTextInputLabel:
+                    text: "Password"
+                CTextInput:
+                    id: pwd
+                    hint_text: "Enter password"
+                    password: True
+                    multiline: False
+                CTextInputHelperText:
+                    text: "Click the eye icon to toggle visibility"
+                CTextInputTrailingIconButton:
+                    icon: "view" if pwd.password else "view--off"
+                    spacing: 0
+                    on_press:
+                        pwd.password = not pwd.password
 
-            CTextInputLabel:
-                text: "Label text"
-
-            CTextInputHelperText:
-                text: "Helper text"
-
-            CTextInputTrailingIconButton:
-                icon: "error"
-                spacing: 0
-
+            CTextInputLayoutCircular:
+                radius: self.height / 2
+                CTextInputLabel:
+                    text: "Quick Search"
+                CTextInput:
+                    hint_text: "Search items..."
+                    baseline_color: app.transparent
+                    multiline: False
+                CTextInputTrailingIconButton:
+                    icon: "search"
+                    spacing: 0
     """
 
-    from kivy.lang import Builder
 
-    from carbonkivy.app import CarbonApp
-    from carbonkivy.uix.screen import CScreen
-
-
-    class myapp(CarbonApp):
-        def __init__(self, *args, **kwargs):
-            super(myapp, self).__init__(*args, **kwargs)
-
+    class MyApp(CarbonApp):
         def build(self) -> CScreen:
-            screen = Builder.load_string(appkv)
-            return screen
+            return Builder.load_string(appkv)
 
 
     if __name__ == "__main__":
-        myapp().run()
+        MyApp().run()
 
 API
 ---

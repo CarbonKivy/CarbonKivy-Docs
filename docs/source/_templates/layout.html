@@ -1,0 +1,45 @@
+{% extends "!layout.html" %}
+
+{% block header %}
+  {{ super() }}
+  {%- if not embedded %}
+  <div
+    class="ck-donation-banner"
+    role="region"
+    aria-label="Support CarbonKivy"
+    x-data="{ dismissed: false }"
+    x-show="!dismissed"
+  >
+    <div class="container ck-donation-banner__inner">
+      <div class="ck-donation-banner__text">
+        <span class="ck-donation-banner__badge">Open Source</span>
+        <span>
+          Support <strong>CarbonKivy</strong> to keep new components, shader effects, and cross-platform builds moving forward.
+        </span>
+      </div>
+      <div class="ck-donation-banner__actions">
+        <a
+          class="ck-donation-banner__cta"
+          href="https://opencollective.com/CarbonKivy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Donate on Open Collective
+        </a>
+        <a class="ck-donation-banner__more" href="{{ pathto('financialsupport') }}">
+          Learn more
+        </a>
+        <button
+          type="button"
+          class="ck-donation-banner__close"
+          aria-label="Dismiss donation banner"
+          title="Dismiss"
+          @click="dismissed = true"
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+  </div>
+  {%- endif %}
+{% endblock %}

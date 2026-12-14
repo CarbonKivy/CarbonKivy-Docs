@@ -15,7 +15,7 @@ Overview
 
     Example of the loading component in a UI
 
-The loading component provides visual feedback indicating a process or action is in progress. It helps set users’ expectations during wait times by signaling that the system is working behind the scenes. Depending on the context, it can be used as a full-page overlay or placed within a specific section or UI element. Use a loading indicator if the expected wait time exceeds three seconds.
+The loading component provides visual feedback indicating a process or action is in progress. Depending on the context, use :class:`~carbonkivy.uix.loading.loading.CLoadingIndicator` standalone or inside a :class:`~carbonkivy.uix.loading.loading.CLoadingLayout` full-area overlay.
 
 Live demo
 ---------
@@ -60,52 +60,40 @@ Live demo
                 CLoadingIndicator:
                     role: "Large"
 
-Size
-----
+Size & Customization
+--------------------
 
-There are two available size tokens for a loading indicator:
-
-- Large
-- Small
-
-Use the :class:`~carbonkivy.uix.loading.loading.CLoadingIndicator.role` property to define the token for the loding indicator size.
+- ``role``: ``"Large"`` (``88dp``) or ``"Small"`` *(default, ``16dp``)*.
+- ``active``: ``BooleanProperty(True)`` — toggles animation and visibility (``opacity``).
+- ``stroke_color`` / ``stroke_width``: Arc color (defaults to ``app.interactive``) and line thickness (``dp(4)``).
+- ``angular_velocity`` / ``rotation_interval``: Control rotation speed and FPS.
 
 .. code-block:: kv
 
     CLoadingIndicator:
-        role: "small"
+        role: "Small"
 
 Example
 -------
 
 .. code-block:: python
 
-    from kivy.clock import Clock
-    from kivy.core.window import Window
-
-
-    def set_softinput(*args) -> None:
-        Window.keyboard_anim_args = {"d": 0.2, "t": "in_out_expo"}
-        Window.softinput_mode = "below_target"
-
-
-    Window.on_restore(Clock.schedule_once(set_softinput, 0.1))
+    from kivy.lang import Builder
+    from carbonkivy.app import CarbonApp
+    from carbonkivy.uix.screen import CScreen
 
     appkv = """
     CScreen:
-
         GridLayout:
             size_hint: 1, 1
             cols: 1
             padding: dp(16)
 
             AnchorLayout:
-
                 CLoadingIndicator:
                     role: "Large"
 
             AnchorLayout:
-
                 CLoadingIndicator:
                     role: "Small"
 
@@ -124,29 +112,18 @@ Example
                         role: "Large"
     """
 
-    from kivy.lang import Builder
-
-    from carbonkivy.app import CarbonApp
-    from carbonkivy.uix.screen import CScreen
-
-
-    class myapp(CarbonApp):
-        def __init__(self, *args, **kwargs):
-            super(myapp, self).__init__(*args, **kwargs)
-
+    class MyApp(CarbonApp):
         def build(self) -> CScreen:
-            screen = Builder.load_string(appkv)
-            return screen
-
+            return Builder.load_string(appkv)
 
     if __name__ == "__main__":
-        myapp().run()
+        MyApp().run()
 
 API
 ---
 
 .. automodule:: carbonkivy.uix.loading.loading
-   :members:
-   :undoc-members:
-   :show-inheritance:
-   :no-index:
+    :members:
+    :undoc-members:
+    :show-inheritance:
+    :no-index:
